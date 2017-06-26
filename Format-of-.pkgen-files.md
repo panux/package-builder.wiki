@@ -32,3 +32,10 @@ So the basic fields are:
 * script: script to be run for build. Output should be put in the out subdirectory of the build directory.
 
 Sources and script are preprocessed with Go [text/template](https://golang.org/pkg/text/template/). The . is set to the parsed YAML file. There is also another field available in the YAML called data which unmarshals into a map[string]interface{} (you can put any type of values in it).
+
+## Additional fields
+* dependencies: list of packages that this package depends on
+* buildDependencies: list of packages that are needed in order to build (currently alpine packages)
+
+## Additional templating variables
+* .Arch: CPU architecture (e.g. x86_64)
