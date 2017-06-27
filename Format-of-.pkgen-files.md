@@ -39,6 +39,7 @@ Sources and script are preprocessed with Go [text/template](https://golang.org/p
 
 ## Additional templating variables
 * .Arch: CPU architecture (e.g. x86_64)
+  * Note: cross-compilation not yet supported
 
 # Build directory structure
 During the build, the generated script is run in a temporary directory. In this directory are:
