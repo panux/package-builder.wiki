@@ -26,7 +26,7 @@ script:
 - echo examplecommand
 ```
 So the basic fields are:
-* name: the name of the package
+* name: the name of the package (or names seperated by commas)
 * version: the version of the package. Use [semver](http://semver.org/) compatible versioning.
 * sources: list of source URLs. These will be downloaded to the subdirectory src of the build directory.
 * script: script to be run for build. Output should be put in the out subdirectory of the build directory.
@@ -39,3 +39,14 @@ Sources and script are preprocessed with Go [text/template](https://golang.org/p
 
 ## Additional templating variables
 * .Arch: CPU architecture (e.g. x86_64)
+
+# Build directory structure
+During the build, the generated script is run in a temporary directory. In this directory are:
+* ./src - downloaded source files and cloned git repos
+* ./out - package output directories
+In ./out, there is one directory for each package generated. These use the names of the packages themselves.
+
+# Supported Source Formats/Protocols
+* http - throws an error, because insecure HTTP is not allowed in packages
+* https - downloads file using an HTTP get (with Go)
+* git - runs a git clone; will checkout tag in URL query (e.g. git://example.com/examplerepo?tag=exampletag)
