@@ -18,7 +18,10 @@ Also, it is important to note that __you cannot put tabs in YAML__
 # The .pkgen format
 A basic .pkgen file follows the general format:
 ```YAML
-name: packagename
+package:
+  packagename:
+    dependencies:
+    - depa
 version: v1.2.0-something
 sources:
 - https://example.com/download/{{.Version}}/somefile.ext
